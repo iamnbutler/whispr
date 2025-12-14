@@ -5,7 +5,7 @@ edition = "2021"
 description = "A general-purpose Rust library for audio AI services — text-to-speech, speech-to-text, and audio transformations. Currently supports OpenAI, with more providers planned."
 license = "MIT"
 repository = "https://github.com/iamnbutler/whispr"
-keywords = ["audio", "tts", "stt", "speech", "text-to-speech", "speech-to-text", "openai", "ai"]
+keywords = ["audio", "tts", "stt"]
 categories = ["multimedia::audio", "api-bindings", "asynchronous"]
 
 [dependencies]
