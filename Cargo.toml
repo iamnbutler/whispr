@@ -1,6 +1,35 @@
 [package]
 name = "whispr"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
+description = "A Rust client for OpenAI's Audio API - text-to-speech and speech-to-text"
+license = "MIT"
+repository = "https://github.com/yourusername/whispr"
+keywords = ["openai", "audio", "tts", "stt", "speech"]
+categories = ["multimedia::audio", "api-bindings"]
 
 [dependencies]
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "multipart", "stream"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec", "io"] }
+futures = "0.3"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+thiserror = "2"
+
+# Base64 encoding for audio data
+base64 = "0.22"
+
+# Binary data handling
+bytes = "1"
+
+[dev-dependencies]
+tokio-test = "0.4"
+tempfile = "3"
