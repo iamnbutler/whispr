@@ -2,11 +2,11 @@
 name = "whispr"
 version = "0.1.0"
 edition = "2021"
-description = "A Rust client for OpenAI's Audio API - text-to-speech and speech-to-text"
+description = "A general-purpose Rust library for audio AI services — text-to-speech, speech-to-text, and audio transformations. Currently supports OpenAI, with more providers planned."
 license = "MIT"
-repository = "https://github.com/yourusername/whispr"
-keywords = ["openai", "audio", "tts", "stt", "speech"]
-categories = ["multimedia::audio", "api-bindings"]
+repository = "https://github.com/iamnbutler/whispr"
+keywords = ["audio", "tts", "stt", "speech", "text-to-speech", "speech-to-text", "openai", "ai"]
+categories = ["multimedia::audio", "api-bindings", "asynchronous"]
 
 [dependencies]
 # HTTP client
