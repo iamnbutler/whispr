@@ -36,13 +36,13 @@
 mod client;
 mod error;
 mod models;
+pub mod prompts;
 mod speech;
 mod transcription;
 
 // Re-export main types for convenience
 pub use client::Client;
 pub use error::Error;
-pub use models::voice_prompts;
 pub use models::{AudioFormat, TranscriptionModel, TranscriptionResponse, TtsModel, Voice};
 pub use speech::SpeechBuilder;
 pub use transcription::TranscriptionBuilder;

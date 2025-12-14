@@ -11,7 +11,7 @@ tokio = { version = "1", features = ["full"] }
 ## Text to Speech
 
 ```rust
-use whispr::{Client, TtsModel, Voice, voice_prompts};
+use whispr::{Client, TtsModel, Voice, prompts};
 
 #[tokio::main]
 async fn main() -> Result<(), whispr::Error> {
@@ -22,7 +22,7 @@ async fn main() -> Result<(), whispr::Error> {
         .text("Hello, world!")
         .voice(Voice::Nova)
         .model(TtsModel::Gpt4oMiniTts)
-        .instructions(voice_prompts::FITNESS_COACH) // or any string
+        .instructions(prompts::FITNESS_COACH) // or any string
         .generate()
         .await?;
 
