@@ -1,6 +1,6 @@
 # whispr
 
-A general-purpose Rust library for audio AI services — text-to-speech, speech-to-text, and audio-to-audio transformations.
+A general-purpose voice <-> crate — text-to-speech, speech-to-text, and audio-to-audio transformations. Also supports realtime conversations.
 
 [![Crates.io](https://img.shields.io/crates/v/whispr.svg)](https://crates.io/crates/whispr)
 [![Documentation](https://docs.rs/whispr/badge.svg)](https://docs.rs/whispr)
@@ -8,12 +8,7 @@ A general-purpose Rust library for audio AI services — text-to-speech, speech-
 
 ## Overview
 
-Whispr provides a clean, ergonomic API for working with audio AI services. It's designed to be provider-agnostic, though **OpenAI is currently the primary supported provider**.
-
-### Current Status
-
-- ✅ **OpenAI Audio API** — Full support for TTS, STT, and audio-to-audio
-- 🔮 **Future** — Provider abstraction to support multiple backends (ElevenLabs, Azure, Google Cloud, etc.)
+Whispr provides a clean, ergonomic API for working with audio AI services. It's designed to be provider-agnostic, though only openai is currently implemented.
 
 ## Installation
 
@@ -134,7 +129,7 @@ while let Some(chunk) = stream.next().await {
 }
 ```
 
-## Voice Prompts
+## Prompts
 
 The `prompts` module includes pre-built voice personalities for common use cases:
 
@@ -148,59 +143,6 @@ client.speech()
     .generate()
     .await?;
 ```
-
-Available prompts: `FITNESS_COACH`, `MEDITATION_GUIDE`, `STORYTELLER`, `NEWS_ANCHOR`, `FRIENDLY_ASSISTANT`, and more.
-
-## Configuration
-
-### Environment Variable
-
-The simplest setup — set `OPENAI_API_KEY` in your environment:
-
-```rust
-let client = Client::from_env()?;
-```
-
-### Direct API Key
-
-```rust
-let client = Client::new("sk-...");
-```
-
-### Custom Configuration
-
-```rust
-use whispr::client::ClientConfig;
-
-let config = ClientConfig::new("sk-...")
-    .with_base_url("https://custom-endpoint.com/v1")
-    .with_organization("org-...")
-    .with_project("proj-...");
-
-let client = Client::with_config(config);
-```
-
-## Roadmap
-
-Whispr is designed to be a general-purpose audio AI library. The current implementation focuses on OpenAI, but the architecture will evolve to support multiple providers:
-
-```
-whispr/
-├── providers/
-│   ├── openai/      # Current implementation
-│   ├── elevenlabs/  # Planned
-│   ├── azure/       # Planned
-│   └── google/      # Planned
-└── traits/          # Provider-agnostic interfaces
-```
-
-**Planned features:**
-- [ ] Provider trait abstraction
-- [ ] ElevenLabs support
-- [ ] Azure Cognitive Services support
-- [ ] Google Cloud Text-to-Speech support
-- [ ] Local model support (e.g., Coqui TTS)
-- [ ] Automatic provider fallback
 
 ## License
 
