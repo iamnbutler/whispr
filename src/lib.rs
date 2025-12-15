@@ -11,6 +11,7 @@
 //! ### Current Status
 //!
 //! - ✅ **OpenAI Audio API** — Full support for TTS, STT, and audio-to-audio
+//! - ✅ **Realtime API** — WebSocket-based real-time audio conversations (feature: `realtime`)
 //! - 🔮 **Future** — Provider abstraction to support multiple backends (ElevenLabs, Azure, Google Cloud, etc.)
 //!
 //! ## Quick Start
@@ -96,6 +97,35 @@
 //! # }
 //! ```
 //!
+//! ### Realtime API (requires `realtime` feature)
+//!
+//! Low-latency, bidirectional audio streaming for voice agents.
+//!
+//! ```rust,ignore
+//! use whispr::realtime::{RealtimeClient, RealtimeConfig, RealtimeVoice, ServerEvent};
+//!
+//! # async fn example() -> Result<(), whispr::Error> {
+//! let client = RealtimeClient::from_env()?;
+//!
+//! let config = RealtimeConfig::default()
+//!     .with_voice(RealtimeVoice::Alloy)
+//!     .with_instructions("You are a helpful assistant.");
+//!
+//! let mut session = client.connect(config).await?;
+//!
+//! // Send audio and receive responses in real-time
+//! while let Some(event) = session.next_event().await? {
+//!     match event {
+//!         ServerEvent::ResponseOutputAudioDelta { delta, .. } => {
+//!             // Play the audio delta
+//!         }
+//!         _ => {}
+//!     }
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
 //! ## Roadmap
 //!
 //! Whispr is designed to be a general-purpose audio AI library. The current implementation
@@ -113,6 +143,9 @@ mod models;
 pub mod prompts;
 mod speech;
 mod transcription;
+
+#[cfg(feature = "realtime")]
+pub mod realtime;
 
 // Re-export main types for convenience
 pub use client::Client;

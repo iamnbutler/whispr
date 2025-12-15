@@ -39,6 +39,25 @@ pub enum Error {
     /// Audio format error
     #[error("Audio format error: {0}")]
     AudioFormat(String),
+
+    /// WebSocket connection error
+    #[error("Connection error: {0}")]
+    Connection(String),
+
+    /// Serialization/deserialization error (for realtime events)
+    #[error("Serialization error: {0}")]
+    Serialization(String),
+
+    /// Realtime API error
+    #[error("Realtime API error: {message}")]
+    Realtime {
+        /// The error message
+        message: String,
+        /// The error type from the API
+        error_type: Option<String>,
+        /// The error code
+        code: Option<String>,
+    },
 }
 
 /// OpenAI API error response structure
@@ -62,6 +81,17 @@ impl From<ApiErrorResponse> for Error {
             message: response.error.message,
             error_type: response.error.error_type,
             code: response.error.code,
+        }
+    }
+}
+
+#[cfg(feature = "realtime")]
+impl From<crate::realtime::RealtimeError> for Error {
+    fn from(error: crate::realtime::RealtimeError) -> Self {
+        Error::Realtime {
+            message: error.message,
+            error_type: Some(error.error_type),
+            code: error.code,
         }
     }
 }

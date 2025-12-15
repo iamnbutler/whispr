@@ -5,7 +5,7 @@ edition = "2021"
 description = "A general-purpose Rust library for audio AI services — text-to-speech, speech-to-text, and audio transformations. Currently supports OpenAI, with more providers planned."
 license = "MIT"
 repository = "https://github.com/iamnbutler/whispr"
-keywords = ["audio", "tts", "stt"]
+keywords = ["audio", "tts", "stt", "realtime", "voice"]
 categories = ["multimedia::audio", "api-bindings", "asynchronous"]
 
 [dependencies]
@@ -29,6 +29,21 @@ base64 = "0.22"
 
 # Binary data handling
 bytes = "1"
+
+# WebSocket support for realtime API
+tokio-tungstenite = { version = "0.26", features = ["native-tls"], optional = true }
+url = { version = "2", optional = true }
+
+# UUID for event IDs
+uuid = { version = "1", features = ["v4"], optional = true }
+
+# Async streaming
+async-stream = { version = "0.3", optional = true }
+pin-project-lite = { version = "0.2", optional = true }
+
+[features]
+default = []
+realtime = ["tokio-tungstenite", "url", "uuid", "async-stream", "pin-project-lite"]
 
 [dev-dependencies]
 tokio-test = "0.4"
