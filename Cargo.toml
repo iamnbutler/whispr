@@ -1,9 +1,8 @@
 [package]
 name = "whispr"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "A general-purpose Rust library for audio AI services — text-to-speech, speech-to-text, and audio transformations. Currently supports OpenAI, with more providers planned."
-license = "MIT"
+description = "A general-purpose voice <-> crate — text-to-speech, speech-to-text, and audio-to-audio transformations. Also supports realtime conversations."
 repository = "https://github.com/iamnbutler/whispr"
 keywords = ["audio", "tts", "stt", "realtime", "voice"]
 categories = ["multimedia::audio", "api-bindings", "asynchronous"]
