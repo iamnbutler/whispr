@@ -6,6 +6,7 @@ description = "A general-purpose voice <-> crate — text-to-speech, speech-to-t
 repository = "https://github.com/iamnbutler/whispr"
 keywords = ["audio", "tts", "stt", "realtime", "voice"]
 categories = ["multimedia::audio", "api-bindings", "asynchronous"]
+license = "MIT"
 
 [dependencies]
 # HTTP client
